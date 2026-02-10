@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quarter - Tips Skincare untuk Pemula</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. SETUP GLOBAL --- */
+        :root {
+            --bg-color: #FAFAFA;
+            --text-dark: #1A1A1A;
+            --text-grey: #666666;
+            --accent-brown: #8C6B50;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 50px;
+            background: var(--bg-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-brown);
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            /* Hidden as per request to remove Right side menu items, keeping class if needed for layout but empty content or removed */
+            display: none;
+        }
+
+        .burger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* --- ARTICLE DETAIL SECTION --- */
+        .article-section {
+            padding: 80px 20px;
+            background-color: #fff;
+            flex-grow: 1;
+        }
+
+        .article-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 30px;
+            color: var(--accent-brown);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .article-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .article-header h1 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            color: var(--text-dark);
+        }
+
+        .article-meta {
+            color: var(--text-grey);
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .article-meta i {
+            color: var(--accent-brown);
+            margin-right: 5px;
+        }
+
+        .article-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #444;
+            text-align: justify;
+        }
+
+        .article-content p {
+            margin-bottom: 25px;
+        }
+
+        .article-content img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 40px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--bg-color);
+            padding: 60px 50px 30px;
+            border-top: 1px solid #ddd;
+            margin-top: auto;
+        }
+
+        /* WA Float */
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            z-index: 100;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        #scrollTopBtn {
+            display: none;
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            z-index: 99;
+            border: none;
+            outline: none;
+            background-color: var(--accent-brown);
+            color: white;
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s, transform 0.3s;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #scrollTopBtn.show {
+            display: flex;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px;
+            }
+
+            .burger {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: var(--bg-color);
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                z-index: 100;
+                align-items: center;
+                gap: 20px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .article-header h1 {
+                font-size: 2rem;
+            }
+
+            .article-section {
+                padding: 40px 20px;
+            }
+
+            /* Mobile Footer Fix */
+            footer .container {
+                grid-template-columns: 1fr !important;
+                gap: 40px;
+            }
+
+            footer .container>div:last-child {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        /* --- NEW STYLES FOR STANDARD ARTICLE --- */
+        /* Main Image & Caption */
+        .main-article-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .img-caption {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-grey);
+            font-style: italic;
+            margin-bottom: 30px;
+            display: block;
+        }
+
+        /* Table of Contents */
+        .toc-container {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+            width: 100%;
+        }
+
+        .toc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            margin-bottom: 0;
+        }
+
+        .toc-header h3 {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            margin: 0;
+        }
+
+        .toc-list {
+            list-style: none;
+            margin-top: 15px;
+            padding-left: 10px;
+            display: none;
+            /* Hidden by default or toggled */
+        }
+
+        .toc-list.active {
+            display: block;
+        }
+
+        .toc-list li {
+            margin-bottom: 10px;
+        }
+
+        .toc-list li a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .toc-list li a:hover {
+            color: var(--accent-brown);
+            text-decoration: underline;
+        }
+
+        /* Headers within content */
+        .article-content h2 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            border-bottom: 2px solid var(--accent-brown);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        /* Blockquote */
+        .blockquote-custom {
+            border-left: 5px solid var(--accent-brown);
+            background-color: #fafafa;
+            padding: 20px;
+            margin: 30px 0;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        /* Read Also */
+        .read-also {
+            background-color: #fff3e0;
+            padding: 15px;
+            border-left: 5px solid #ff9800;
+            margin: 30px 0;
+        }
+
+        .read-also p {
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .read-also a {
+            color: #e65100;
+            text-decoration: underline;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            margin-top: 50px;
+            background: #fff;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+
+        .faq-question {
+            font-weight: bold;
+            font-family: var(--font-heading);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            margin-top: 10px;
+            color: var(--text-grey);
+            display: none;
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        /* Conclusion */
+        .conclusion {
+            background-color: #f4f4f4;
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+
+        /* Author Profile */
+        .author-box {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid #eee;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 50px;
+        }
+
+        .author-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            font-size: 0.9rem;
+            color: var(--text-grey);
+            margin: 0;
+        }
+
+        /* Share Buttons */
+        .share-section {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .share-btn {
+            padding: 10px 20px;
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .share-wa {
+            background-color: #25D366;
+        }
+
+        .share-fb {
+            background-color: #1877F2;
+        }
+
+        .share-tw {
+            background-color: #1DA1F2;
+        }
+
+        /* Related Articles */
+        .related-section {
+            margin-top: 80px;
+            padding-top: 40px;
+            border-top: 1px solid #eee;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .related-card {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .related-card:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .related-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .related-content {
+            padding: 20px;
+        }
+
+        .related-content h4 {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .related-content p {
+            font-size: 0.9rem;
+            color: var(--text-grey);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .related-btn {
+            display: inline-block;
+            color: var(--accent-brown);
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .related-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">Quarter.</div>
+        <div class="burger" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+        <!-- Navbar Updated: "Why Us" -> "About" -->
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="blog.html" style="color: var(--accent-brown);">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <!-- Navbar Updated: Removed Right Side Menu Items -->
+        <div class="nav-icons">
+        </div>
+    </nav>
+
+    <section class="article-section">
+        <div class="article-container">
+            <a href="blog.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+
+            <header class="article-header">
+                <h1>Tips Skincare untuk Pemula: Mulai dari Mana?</h1>
+                <div class="article-meta">
+                    <span><i class="far fa-calendar"></i> February 10, 2026</span>
+                    <span><i class="far fa-user"></i> Quarter Team</span>
+                    <span><i class="far fa-clock"></i> 5 min read</span>
+                </div>
+            </header>
+
+            <figure>
+                <img src="https://images.unsplash.com/photo-1556228720-19ef73e7e956?q=80&w=1000&auto=format&fit=crop"
+                    alt="Skincare Routine" class="main-article-image">
+                <figcaption class="img-caption">Merawat kulit adalah investasi jangka panjang.</figcaption>
+            </figure>
+
+            <p>Dunia skincare bisa sangat membingungkan bagi pemula. Dengan ribuan produk yang beredar di pasaran,
+                mulai dari serum, toner, essence, hingga ampoule, wajar jika Anda merasa kewalahan. Namun,
+                kunci dari kulit yang sehat sebenarnya bukanlah menggunakan produk sebanyak mungkin, melainkan
+                konsistensi
+                dan pemilihan produk dasar yang tepat.</p>
+
+            <!-- Table of Contents -->
+            <div class="toc-container">
+                <div class="toc-header" onclick="toggleTOC()">
+                    <h3>Daftar Isi</h3>
+                    <i class="fas fa-chevron-down" id="tocIcon"></i>
+                </div>
+                <ul class="toc-list" id="tocList">
+                    <!-- Auto Generated by JS -->
+                </ul>
+            </div>
+
+            <p>Perawatan kulit dasar atau "Basic Skincare" adalah fondasi utama yang harus dibangun sebelum
+                menambahkan produk-produk aktif lainnya. Tanpa fondasi yang kuat, penggunaan produk mahal sekalipun
+                mungkin tidak akan memberikan hasil yang maksimal, atau bahkan bisa merusak skin barrier Anda.</p>
+
+            <h2 id="step-1">1. Cleansing (Membersihkan)</h2>
+            <p>Langkah pertama dan terpenting adalah membersihkan wajah. Tujuannya adalah mengangkat kotoran,
+                minyak, dan debu yang menempel seharian. Untuk malam hari, disarankan melakukan <em>double
+                    cleansing</em>
+                terutama jika Anda menggunakan makeup atau sunscreen.</p>
+
+            <h2 id="step-2">2. Moisturizing (Melembapkan)</h2>
+            <blockquote class="blockquote-custom">
+                "Kulit yang terhidrasi adalah kunci kulit yang sehat dan glowing."
+            </blockquote>
+            <p>Apapun jenis kulit Anda, baik itu kering, berminyak, atau kombinasi, pelembab adalah wajib.
+                Pelembab berfungsi untuk mengunci hidrasi dan menjaga skin barrier tetap utuh. Pilih tekstur yang
+                sesuai: gel untuk kulit berminyak, lotion untuk kombinasi, dan cream untuk kulit kering.</p>
+
+            <h2 id="step-3">3. Protecting (Melindungi)</h2>
+            <p>Langkah terakhir di pagi hari adalah sunscreen. Sinar UV adalah penyebab utama penuaan dini,
+                flek hitam, dan masalah kulit lainnya. Gunakan sunscreen dengan minimal SPF 30 setiap pagi,
+                bahkan saat mendung atau berada di dalam ruangan.</p>
+
+            <div class="read-also">
+                <p>Baca Juga: <a href="products.html">Lihat Produk Sunscreen Terbaik Kami</a></p>
+            </div>
+
+            <h2 id="konsistensi">Konsistensi adalah Kunci</h2>
+            <p>Hasil perawatan kulit tidak bisa dilihat dalam semalam. Dibutuhkan waktu setidaknya 28 hari
+                (siklus regenerasi kulit) untuk melihat perubahan yang signifikan. Jadi, bersabarlah dan nikmati
+                prosesnya.</p>
+
+            <!-- FAQ Section -->
+            <div class="faq-section">
+                <h2 id="faq">Frequently Asked Questions</h2>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        Apakah saya perlu pakai toner?
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Toner bersifat opsional untuk pemula. Fokuslah pada basic skincare (Cleanser, Moisturizer,
+                        Sunscreen) terlebih dahulu.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        Berapa kali sehari harus cuci muka?
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Cukup 2 kali sehari: pagi setelah bangun tidur dan malam sebelum tidur. Terlalu sering mencuci
+                        muka bisa membuat kulit kering.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conclusion -->
+            <div class="conclusion">
+                <h2 id="kesimpulan" style="margin-top:0;">Kesimpulan</h2>
+                <p style="margin-bottom:0;">Memulai perjalanan skincare tidak harus rumit. Mulailah dengan CTMP:
+                    Cleansing, Toning (opsional), Moisturizing, dan Protecting. Dengarkan kebutuhan kulit Anda dan
+                    jangan takut untuk bereksperimen mencari produk yang paling cocok.</p>
+            </div>
+
+            <!-- Author Profile -->
+            <div class="author-box">
+                <img src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?q=80&w=200&auto=format&fit=crop"
+                    alt="Author" class="author-img">
+                <div class="author-info">
+                    <h4>Ditulis oleh: Dr. Rina Santoso</h4>
+                    <p>Dermato-venereologist & Konsultan Kecantikan di Quarter.</p>
+                </div>
+            </div>
+
+            <!-- Share Buttons -->
+            <div class="share-section">
+                <h4>Bagikan tips ini:</h4>
+                <div class="share-buttons">
+                    <a href="https://wa.me/?text=Baca tips skincare pemula ini: Tips Skincare Basic untuk Pemula"
+                        target="_blank" class="share-btn share-wa">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a href="#" class="share-btn share-fb">
+                        <i class="fab fa-facebook-f"></i> Facebook
+                    </a>
+                </div>
+            </div>
+
+            <!-- Related Articles -->
+            <div class="related-section">
+                <h2 style="font-family: var(--font-heading);">Artikel Terkait</h2>
+                <div class="related-grid">
+                    <div class="related-card">
+                        <img src="https://images.unsplash.com/photo-1541625602330-2277a4c46182?q=80&w=600&auto=format&fit=crop"
+                            alt="Bersepeda" class="related-img">
+                        <div class="related-content">
+                            <h4>Manfaat Bersepeda untuk Kesehatan</h4>
+                            <p>Selain skincare, olahraga juga penting untuk kulit sehat. Simak manfaat bersepeda...</p>
+                            <a href="blog-manfaat-bersepeda.html" class="related-btn">Baca Selengkapnya</a>
+                        </div>
+                    </div>
+                    <div class="related-card">
+                        <img src="https://images.unsplash.com/photo-1629198688000-71f23e745b6e?q=80&w=600&auto=format&fit=crop"
+                            alt="Product" class="related-img">
+                        <div class="related-content">
+                            <h4>Rekomendasi Produk Quarter</h4>
+                            <p>Temukan produk terbaik untuk melengkapi rutinitas basic skincare Anda di sini...</p>
+                            <a href="products.html" class="related-btn">Lihat Produk</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 40px;">
+            <div>
+                <h3 style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 20px;">Quarter.</h3>
+                <p style="color: var(--text-grey); max-width: 300px;">Redefining beauty with nature and technology. Join
+                    us on our journey to better skin.</p>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <h4 style="font-weight: bold; margin-bottom: 15px; text-transform: uppercase; font-size: 0.85rem;">
+                        Company</h4>
+                    <ul
+                        style="color: var(--text-grey); font-size: 0.9rem; display: flex; flex-direction: column; gap: 10px;">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="products.html">Products</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="font-weight: bold; margin-bottom: 15px; text-transform: uppercase; font-size: 0.85rem;">
+                        Support</h4>
+                    <ul
+                        style="color: var(--text-grey); font-size: 0.9rem; display: flex; flex-direction: column; gap: 10px;">
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="contact.html">FAQ</a></li>
+                        <li><a href="contact.html">Shipping</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div
+            style="text-align: center; border-top: 1px solid #eee; padding-top: 30px; color: #999; font-size: 0.85rem;">
+            <p>&copy; 2026 Quarter Skincare. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/6281946604721?text=Halo, saya tertarik dengan tips skincare" class="wa-float" target="_blank"
+        title="Live Chat">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scroll To Top Button -->
+    <button id="scrollTopBtn" title="Go to top"><i class="fas fa-arrow-up"></i></button>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        }
+
+        /* Generated TOC Logic */
+        document.addEventListener('DOMContentLoaded', function () {
+            const tocList = document.getElementById('tocList');
+            const headers = document.querySelectorAll('.article-content h2');
+
+            if (headers.length === 0) {
+                document.querySelector('.toc-container').style.display = 'none';
+                return;
+            }
+
+            headers.forEach(header => {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = '#' + header.id;
+                a.innerText = header.innerText;
+                li.appendChild(a);
+                tocList.appendChild(li);
+            });
+        });
+
+        function toggleTOC() {
+            const list = document.getElementById('tocList');
+            const icon = document.getElementById('tocIcon');
+            list.classList.toggle('active');
+            if (list.classList.contains('active')) {
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            } else {
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            }
+        }
+
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('i');
+            answer.classList.toggle('active');
+
+            if (answer.classList.contains('active')) {
+                icon.classList.remove('fa-plus');
+                icon.classList.add('fa-minus');
+            } else {
+                icon.classList.remove('fa-minus');
+                icon.classList.add('fa-plus');
+            }
+        }
+
+        /* Scroll to Top Logic */
+        const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+        window.onscroll = function () {
+            scrollFunction();
+        };
+
+        function scrollFunction() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                scrollTopBtn.classList.add("show");
+            } else {
+                scrollTopBtn.classList.remove("show");
+            }
+        }
+
+        scrollTopBtn.addEventListener("click", function () {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+
+</html>
